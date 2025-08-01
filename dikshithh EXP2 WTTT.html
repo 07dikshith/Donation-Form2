@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- This is an HTML comment explaining the purpose of the page -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Donation - Support Our Cause</title>
+</head>
+<body>
+    <header>
+        <h1>Support Our Cause - Make a Donation</h1>
+        <p>Your generosity helps us make a difference.</p>
+    </header>
+    <main>
+        <div id="donation-section">
+            <h2>Our Mission</h2>
+            <p>We are dedicated to providing aid and resources to communities in need, focusing on [specific cause, e.g., education, disaster relief, environmental protection].  Your donation directly impacts the lives of those we serve.</p>
+            <img src=""C:\Users\urk23cs1306.KARUNYA\Downloads\green-grungy-donations-welcome-stamp-600nw-1903342414.webp"" alt="Donation Form" width="400" height="200">
+            <p>Learn more about our work and impact by {Link: visiting our About Us page https://example.com/about}.</p>
+            <h3>How Your Donation Helps</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Donation Amount</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$25</td>
+                        <td>Provides meals for a week to a family in need.</td>
+                    </tr>
+                    <tr>
+                        <td>$50</td>
+                        <td>Supports educational supplies for a child for a month.</td>
+                    </tr>
+                    <tr>
+                        <td>$100</td>
+                        <td>Contributes to medical aid for an entire community.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Hear from those we've helped:</h3>
+            <audio controls>
+                <source src="C:\Users\urk23cs1306.KARUNYA\Downloads\Uplifting Background Music (No Copyright Music) __ 30 Seconds 🏖️.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <h3>See the difference you can make:</h3>
+            <video controls width="640" height="360">
+                <source src="C:\Users\urk23cs1306.KARUNYA\Downloads\videoplayback.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <embed src="C:\Users\urk23cs1306.KARUNYA\Downloads\DONATION FORM.pdf" width="560" height="315" title="Our Mission in Action">
+            <!-- Donation Form -->
+            <form action="/submit-donation" method="post">
+                <fieldset>
+                    <legend>Donation Details</legend>
+                    <p>Please provide your information and donation amount.</p>
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" name="full_name" required aria-label="Enter your full name">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required aria-label="Enter your email address">
+                    <label for="donation-amount">Donation Amount:</label>
+                    <select id="donation-amount" name="donation_amount" aria-label="Select your donation amount">
+                        <option value="">Select an amount</option>
+                        <option value="25">$25</option>
+                        <option value="50">$50</option>
+                        <option value="100">$100</option>
+                        <option value="custom">Custom Amount</option>
+                    </select>
+                    <div id="custom-amount-field" style="display: none;">
+                        <label for="custom-amount">Enter Custom Amount ($):</label>
+                        <input type="number" id="custom-amount" name="custom_amount" min="1" aria-label="Enter a custom donation amount">
+                    </div>
+                    <label for="payment-method">Payment Method:</label>
+                    <input type="radio" id="credit-card" name="payment_method" value="credit_card" required>
+                    <label for="credit-card">Credit Card</label>
+                    <input type="radio" id="paypal" name="payment_method" value="paypal">
+                    <label for="paypal">PayPal</label>
+                    <label for="comments">Comments (Optional):</label>
+                    <textarea id="comments" name="comments" rows="4" cols="50" placeholder="Enter any comments or messages here"></textarea>
+                    <input type="checkbox" id="newsletter" name="newsletter" checked>
+                    <label for="newsletter">Subscribe to our newsletter</label>
+                    <progress id="donation-progress" value="0" max="100">0%</progress>
+                    <p>Current fundraising progress: <span id="progress-value">0%</span></p>
+                    <label for="terms">I agree to the {Link: terms and conditions https://example.com/terms}</label>
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <button type="submit">Donate Now</button>
+                </fieldset>
+            </form>
+        </div>
+        <aside>
+            <h4>Volunteer with Us!</h4>
+            <p>Beyond financial contributions, you can also make a difference by volunteering your time. {Link: Learn more about volunteering opportunities https://example.com/volunteer}.</p>
+            <iframe src="https://example.com/small-volunteer-form" width="600" height="300" title="Volunteer Signup Form"></iframe>
+        </aside>
+    </main>
+    <footer>
+        <p>&copy; 2025 Our Charity. All rights reserved.</p>
+        <a href="https://example.com/privacy-policy">Privacy Policy</a>
+    </footer>
+    <script>
+        // JavaScript for handling custom donation amount input
+        document.getElementById('donation-amount').addEventListener('change', function() {
+            const customAmountField = document.getElementById('custom-amount-field');
+            if (this.value === 'custom') {
+                customAmountField.style.display = 'block';
+            } else {
+                customAmountField.style.display = 'none';
+            }
+        });
+        // Simulating donation progress (for demonstration purposes)
+        let progress = 0;
+        const progressBar = document.getElementById('donation-progress');
+        const progressValue = document.getElementById('progress-value');
+        const interval = setInterval(() => {
+            if (progress < 75) { // Stop at 75% for demonstration
+                progress += 5;
+                progressBar.value = progress;
+                progressValue.textContent = `${progress}%`;
+            } else {
+                clearInterval(interval);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
